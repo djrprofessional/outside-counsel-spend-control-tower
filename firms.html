@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card"><div class="card-body">
+<h4>Firm Variance Analysis</h4>
+<table class="table table-striped"><thead><tr><th>Firm</th><th>Budget</th><th>Actual</th><th>Variance</th><th>Variance %</th></tr></thead><tbody>
+{% for row in firms %}<tr><td>{{ row.firm }}</td><td>${{ '{:,.0f}'.format(row.total_budget_usd) }}</td><td>${{ '{:,.0f}'.format(row.total_actual_usd) }}</td><td>${{ '{:,.0f}'.format(row.variance_usd) }}</td><td>{{ row.variance_pct }}%</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

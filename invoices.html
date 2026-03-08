@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card"><div class="card-body">
+<h4>Invoice Review Queue</h4>
+<table class="table table-striped"><thead><tr><th>Invoice</th><th>Matter</th><th>Firm</th><th>Role</th><th>Amount</th><th>Status</th></tr></thead><tbody>
+{% for row in invoices %}<tr><td>{{ row.invoice_id }}</td><td>{{ row.matter_id }}</td><td>{{ row.firm }}</td><td>{{ row.timekeeper_role }}</td><td>${{ '{:,.0f}'.format(row.amount_usd) }}</td><td>{{ row.review_status }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

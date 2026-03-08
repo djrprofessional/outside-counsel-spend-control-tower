@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Total Budget</h6><h3>${{ '{:,.0f}'.format(summary.total_budget) }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Total Actual</h6><h3>${{ '{:,.0f}'.format(summary.total_actual) }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Variance</h6><h3>${{ '{:,.0f}'.format(summary.variance) }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Over Budget Matters</h6><h3>{{ summary.over_budget_count }}</h3></div></div></div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <h4>Forecast Risk Matters</h4>
+    <table class="table table-striped">
+      <thead><tr><th>Matter</th><th>Firm</th><th>Budget</th><th>Actual</th><th>Forecast Variance</th></tr></thead>
+      <tbody>
+        {% for row in top_matters %}
+        <tr>
+          <td>{{ row.matter_name }}</td><td>{{ row.firm }}</td><td>${{ '{:,.0f}'.format(row.budget_usd) }}</td><td>${{ '{:,.0f}'.format(row.actual_usd) }}</td><td>${{ '{:,.0f}'.format(row.forecast_variance_usd) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
